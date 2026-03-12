@@ -1,0 +1,262 @@
+<html>
+<head>
+    <title>Student Profile Page</title>
+    <style>
+        /* CSS SECTION: This section defines the styling and layout of the page elements. */
+        /* It controls colors, fonts, spacing, positioning, and visual effects. */
+
+        /* General Body Styles */
+        body {
+            background-color: #f8f9fa; /* Light grey background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Professional font */
+            margin: 0;
+            text-align: center;
+            color: #343a40; /* Dark grey for primary text */
+        }
+
+        /* Hidden Main Content by Default (visible only after login) */
+        #mainContent {
+            display: none;
+        }
+
+        /* Overlay for Login Box (darkens background behind the popup) */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* Slightly darker overlay */
+            backdrop-filter: blur(5px);    /* Softer blur */
+            z-index: 5;
+            display: block;
+        }
+
+        /* Navigation Bar Styles */
+        ul {
+            list-style-type: none;
+            background-color: #ffffff; /* White navbar background */
+            padding: 15px 0;
+            margin: 0;
+            overflow: hidden;
+            border-bottom: 1px solid #dee2e6; /* Light border */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        li {
+            float: left;
+        }
+        li a {
+            padding: 10px 25px;
+            text-decoration: none;
+            color: #007bff; /* Primary blue for links */
+            font-size: 18px;
+            transition: background-color 0.3s ease;
+        }
+        li a:hover {
+            background-color: #e9ecef; /* Light hover effect */
+        }
+
+        /* Heading Styles */
+        h1 {
+            font-family: 'Georgia', serif;
+            color: #0056b3; /* Darker blue for headings */
+            margin-top: 40px;
+            font-size: 2.5em;
+        }
+        h3 {
+            color: #007bff; /* Primary blue for subheadings */
+            font-family: 'Georgia', serif;
+            margin-top: 25px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+        strong {
+            color: #555;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #e0e0e0;
+            margin: 30px 0;
+        }
+
+        /* Profile Information Section */
+        .profile-info {
+            background: #ffffff; /* White background for profile info */
+            width: 70%;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 40px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        /* Login Popup Box */
+        .popup {
+            display: block;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 450px;
+            height: 253px; /* Calculated (9/16) * 450px = 253.125px */
+            background: #ffffff; /* White background for popup */
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Stronger, more professional shadow */
+            z-index: 10;
+            text-align: center;
+            box-sizing: border-box; /* Include padding and border in element's total width and height */
+        }
+        .popup h3 {
+            color: #007bff;
+            margin-bottom: 15px;
+            border-bottom: none;
+            padding-bottom: 0;
+            font-size: 24px;
+        }
+        .popup p {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+        .popup input[type="text"],
+        .popup input[type="password"] {
+            width: calc(100% - 30px);
+            padding: 10px;
+            margin: 0 auto 10px auto;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+            display: block;
+            transition: border-color 0.3s ease;
+        }
+        .popup input[type="text"]:focus,
+        .popup input[type="password"]:focus {
+            border-color: #007bff; /* Highlight on focus */
+            outline: none;
+        }
+
+        /* Login Button */
+        .login-btn {
+            background: #007bff; /* Primary blue for login button */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            width: 60%;
+            margin: 15px auto 0 auto;
+            display: block;
+        }
+        .login-btn:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+        }
+
+
+        /* Copyright Text */
+        h6 {
+            color: #6c757d;
+            margin-top: 40px;
+            padding-bottom: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <!-- HTML STRUCTURE SECTION: This defines the content and organization of the page. -->
+    <!-- It contains the elements you see on the screen. -->
+
+    <!-- The overlay element that darkens the background when the login box is active. -->
+    <div id="overlay"></div>
+
+    <!-- The login popup box, initially displayed. -->
+    <div class="popup" id="loginBox">
+        <h3>Student Login</h3>
+        <p style="font-size: 14px; color: #666;">Please login to view your profile</p>
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+        <button class="login-btn" onclick="submitForm()">Login</button>
+    </div>
+
+    <!-- The main content of the profile page, initially hidden. -->
+    <div id="mainContent">
+        <ul>
+            <li><a href="https://www.gurucharanuniversity.ac.in/">Home</a></li>
+            <li><a href="https://www.gurucharanuniversity.ac.in/department-mathematics.php"> Department-Info</a></li>
+            <li><a href="#">Pictures</a></li>
+            <li style="float:right"><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+        <h1> STUDENT PROFILE </h1>
+        <div class="profile-info">
+            <p><strong>Name:</strong> Avijeet Kumar Sinha</p>
+            <p><strong>University Roll Number:</strong> 052523</p>
+            <p><strong>Semester:</strong> 6th Semester (VI)</p>
+            <p><strong>Department:</strong> Mathematics </p>
+            <hr>
+            <h3>About Me</h3>
+            <p>
+                Myself, Avijeet Kumar Sinha a student studying in the Department of Mathematics and currently in Semester VI.
+                I am interested in learning new skills related to my field of study.
+                I like improving my technical knowledge and gaining practical experience.
+            </p>
+
+            <h3>My Hobbies</h3>
+            <p>
+                My hobbies are drawing anime characters, listening to music, and coding.
+                Drawing anime characters helps me relax and improve my creativity.
+                Listening to music keeps me calm and focused.
+                I enjoy coding because it helps me think clearly and gives me satisfaction
+                when I solve problems or create something new.
+            </p>
+
+            <h3>Why I Like/Dislike Mathematics?</h3>
+            <p>
+                I like mathematics because it helps improve my thinking and problem-solving skills.
+                When I understand the concepts, solving problems becomes interesting and enjoyable.
+            </p>
+            <p>
+                Sometimes, mathematics feels difficult because it needs a lot of practice and attention.
+                Even a small mistake can change the final answer, which can be frustrating.
+                However, with regular practice and better understanding, mathematics becomes easier and more comfortable.
+            </p>
+        </div>
+        <h6> Copyright © Gurucharan University Student Portal </h6>
+    </div>
+
+    <!-- JAVASCRIPT SECTION: This section adds interactivity to the page. -->
+    <script>
+        /* Function to handle login submission. */
+        function submitForm() {
+            var u = document.getElementById("user").value; /* Gets username from input field. */
+            var p = document.getElementById("pass").value; /* Gets password from input field. */
+
+            if (u !== "user" && p !== "pass")
+            { /* Checks if both fields are not empty. */
+                alert("Please enter both username and password correctly"); /* Alerts if fields are empty. */
+
+            } else {
+                document.getElementById("loginBox").style.display = "none"; /* Hides the login box. */
+                document.getElementById("overlay").style.display = "none"; /* Hides the overlay. */
+                document.getElementById("mainContent").style.display = "block"; /* Shows the main content. */
+                alert("Login Successful! Welcome back, Avijeet !! "); /* Displays a welcome message. */
+            }
+        }
+
+        /* Function to handle logout, simply reloads the page. */
+        function logout() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
